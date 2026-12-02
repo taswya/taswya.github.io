@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="preferences.css">
   <script src="preferences.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="analytics.js"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content">انتقل إلى المحتوى</a>
@@ -58,7 +59,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="wrap hero" id="home" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow" data-en="For individuals and businesses behind on payments">للأفراد والشركات المتعثرة في السداد</p>
@@ -339,7 +340,7 @@
             <div><dt data-en="Address">العنوان</dt><dd data-en="17 Magles El Shaab Street, Lazoghly Square, Downtown Cairo">١٧ شارع مجلس الشعب، ميدان لاظوغلي، وسط البلد، القاهرة</dd></div>
             <div><dt data-en="Office hours">مواعيد العمل</dt><dd data-en="Saturday to Thursday, 10 am to 6 pm">من السبت إلى الخميس، من ١٠ صباحًا إلى ٦ مساءً</dd></div>
           </dl>
-          <a class="button button-outline" href="https://wa.me/201112825856" target="_blank" rel="noopener noreferrer" data-en="Open WhatsApp">افتح واتساب مباشرة</a>
+          <a class="button button-outline" href="https://wa.me/201112825856" target="_blank" rel="noopener noreferrer" data-whatsapp-link data-en="Open WhatsApp">افتح واتساب مباشرة</a>
         </div>
         <div class="panel">
           <h3 class="heading-5" data-en="Request a consultation">اطلب استشارة</h3>
@@ -403,8 +404,16 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <small data-en="Taswya · Debt settlement office">تسوية | مكتب تسوية مديونيات العملاء</small>
-      <p><a href="privacy.html" data-en="Privacy and terms of use">الخصوصية وشروط الاستخدام</a><a href="#top" data-en="Back to top">العودة للأعلى</a></p>
+      <p><a href="privacy.html" data-en="Privacy and terms of use">الخصوصية وشروط الاستخدام</a><button type="button" class="footer-button" id="analytics-settings" aria-controls="analytics-choice" aria-expanded="false" data-en="Analytics settings" hidden>إعدادات الإحصاءات</button><a href="#top" data-en="Back to top">العودة للأعلى</a></p>
     </div>
   </footer>
+  <aside class="panel analytics-choice" id="analytics-choice" aria-labelledby="analytics-title" hidden>
+    <h2 class="heading-5" id="analytics-title" tabindex="-1" data-en="Optional visit analytics">إحصاءات الزيارات الاختيارية</h2>
+    <p class="note" data-en="With your permission, we use Google Analytics to count visits and WhatsApp clicks. We do not send your consultation details to Analytics.">بموافقتك، نستخدم إحصاءات Google لعدّ الزيارات والضغطات على واتساب. بيانات استشارتك لا تُرسل للإحصاءات.</p>
+    <div class="actions">
+      <button type="button" class="button" data-analytics-choice="allow" data-en="Allow analytics">السماح بالإحصاءات</button>
+      <button type="button" class="button button-outline" data-analytics-choice="deny" data-en="Continue without analytics">المتابعة بدون إحصاءات</button>
+    </div>
+  </aside>
 </body>
 </html>

@@ -132,6 +132,7 @@ consultationForm.addEventListener('submit', (event) => {
   const url = new URL('https://wa.me/201112825856');
   url.searchParams.set('text', lines.join('\n'));
   window.open(url.href, '_blank', 'noopener,noreferrer');
+  document.dispatchEvent(new Event('taswya:whatsapp-click'));
 });
 
 calculator.hidden = false;

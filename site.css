@@ -170,6 +170,9 @@ details p { margin-block-start: 8px; color: var(--muted); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .site-footer small, .site-footer a { color: var(--dark-muted); }
 .site-footer p { display: flex; flex-wrap: wrap; gap: 16px; }
+.footer-button { padding: 0; border: 0; background: none; color: var(--dark-muted); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.analytics-choice { position: fixed; z-index: 5; inset-inline-end: 16px; inset-block-end: 16px; width: min(424px, calc(100% - 32px)); box-shadow: 0 8px 24px #0003; }
+.analytics-choice .actions { margin-block-start: 12px; }
 .plain-page { max-width: 680px; display: grid; gap: 16px; justify-items: start; }
 
 @media (max-width: 1100px) {

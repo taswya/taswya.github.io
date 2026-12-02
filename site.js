@@ -124,6 +124,10 @@ consultationForm.addEventListener('submit', (event) => {
     `${sitePreferences.text('الهاتف', 'Phone')}: ${phone}`,
     `${sitePreferences.text('الخدمة', 'Service')}: ${contactFields.service.selectedOptions[0].textContent}`
   ];
+  if (contactFields.governorate.value) {
+    const governorate = contactFields.governorate.selectedOptions[0].textContent;
+    lines.push(`${sitePreferences.text('المحافظة', 'Governorate')}: ${governorate}`);
+  }
   if (note) lines.push(`${sitePreferences.text('نبذة عن الحالة', 'Brief description')}: ${note}`);
   const url = new URL('https://wa.me/201112825856');
   url.searchParams.set('text', lines.join('\n'));

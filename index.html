@@ -1,1128 +1,377 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تسوية مديونيات العملاء | تسوية المديونيات البنكية وإعادة الجدولة والآيسكور</title>
-<meta name="description" content="مكتب متخصص في تسوية مديونيات العملاء المتعثرين لدى البنوك وشركات التمويل، تعديل وتحسين الآيسكور (I-Score)، وإدارة النزاعات البنكية أمام المحاكم الاقتصادية.">
-<link rel="icon" type="image/jpeg" href="Logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #0E2E57;
-    --navy-deep: #091326;
-    --text: #5F6672;
-    --text-soft: #8A93A0;
-    --bg: #FFFFFF;
-    --bg-alt: #F6F8FB;
-    --line: #E6E9EE;
-    --accent: #5E7182;
-    --accent-mid: #A7BACA;
-    --accent-soft: #DAE2E8;
-    --whatsapp: #25D366;
-    --radius: 20px;
-    --radius-lg: 28px;
-    --shadow-sm: 0 2px 10px rgba(9, 19, 38, 0.04);
-    --shadow-md: 0 14px 40px rgba(9, 19, 38, 0.08);
-    --shadow-lg: 0 26px 60px rgba(9, 19, 38, 0.12);
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  
-  /* الوضع الليلي */
-  body.dark-mode {
-    --bg: #121212;
-    --bg-alt: #1E1E1E;
-    --text: #E4E6EB;
-    --text-soft: #B0B3B8;
-    --navy-deep: #FFFFFF;
-    --navy: #4EA8DE;
-    --line: #333333;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.8; font-size: 16px;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    transition: background-color 0.3s, color 0.3s;
-  }
-  img { max-width: 100%; display: block; }
-  a { text-decoration: none; color: inherit; }
-  ul { list-style: none; }
-  .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-
-  /* ===== TOP BAR ===== */
-  .topbar { background: #091326; color: rgba(255,255,255,.85); font-size: 13px; }
-  body.dark-mode .topbar { background: #000000; border-bottom: 1px solid var(--line); }
-  
-  .topbar .container { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
-  .topbar span { display: inline-flex; align-items: center; gap: 6px; margin-inline-end: 18px; }
-  .topbar svg { width: 14px; height: 14px; fill: #A7BACA; }
-  .topbar a { font-weight: 700; color: #fff; }
-  .topbar a:hover { color: #A7BACA; }
-
-  /* ===== HEADER ===== */
-  header { background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100; transition: background-color 0.3s; }
-  .nav-wrap { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-top: 14px; padding-bottom: 14px; }
-  .brand { display: flex; align-items: center; gap: 13px; }
-  .brand-text h1 { font-size: 19px; font-weight: 800; color: var(--navy-deep); line-height: 1.5; font-family: 'Cairo', 'Consolas', 'Courier New', monospace; font-variant-numeric: tabular-nums; }
-  .brand-text p { font-size: 12px; font-weight: 600; color: var(--text-soft); }
-
-  nav ul { display: flex; gap: 4px; align-items: center; }
-  nav ul li a { display: block; padding: 9px 15px; font-weight: 700; font-size: 15px; color: var(--text); border-radius: 12px; transition: color .2s, background-color .2s; }
-  nav ul li a:hover { color: var(--navy); background: var(--bg-alt); }
-  nav ul li a.active { color: var(--navy); background: var(--bg-alt); }
-
-  .nav-cta { display: flex; align-items: center; gap: 10px; }
-
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 26px; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer; border: none; font-family: inherit; transition: transform .2s var(--ease-out), background-color .2s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out); white-space: nowrap; }
-  .btn svg { width: 18px; height: 18px; fill: currentColor; }
-  .btn-navy { background: var(--navy); color: #fff; box-shadow: 0 10px 24px rgba(14,46,87,.22); position: relative; overflow: hidden; }
-  .btn-navy::after { content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; background: linear-gradient(105deg, transparent, rgba(255,255,255,.28) 50%, transparent); transform: skewX(-18deg); animation: btnShine 5.5s var(--ease-out) infinite; pointer-events: none; }
-  .btn-light { background: var(--bg); color: var(--navy); border: 1px solid var(--line); }
-  .btn-whatsapp { background: var(--whatsapp); color: #fff; box-shadow: 0 10px 24px rgba(37,211,102,.25); }
-  .btn-white { background: var(--bg); color: var(--navy); }
-
-  /* زر الوضع الليلي */
-  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; background: var(--bg-alt); border: 1.5px solid var(--line); color: var(--navy); padding: 9px; border-radius: 12px; cursor: pointer; transition: 0.2s; }
-  .theme-toggle:hover { border-color: var(--navy); background: var(--bg); }
-  .theme-toggle svg { width: 20px; height: 20px; fill: var(--navy); }
-  .theme-toggle:active { transform: scale(0.96); }
-
-  .menu-toggle { display: none; background: var(--navy); border: none; color: #fff; border-radius: 12px; padding: 9px 12px; cursor: pointer; }
-  .menu-toggle svg { width: 22px; height: 22px; fill: #fff; display: block; }
-
-  /* ===== HERO ===== */
-  .hero { background: var(--bg); padding: 80px 0 0; position: relative; overflow: hidden; transition: background-color 0.3s; }
-  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(720px circle at var(--mx, 70%) var(--my, 16%), rgba(24,92,176,.10), transparent 62%); }
-  
-  /* تنسيقات قسم البداية والشعار الاحترافي */
-  .hero-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    padding-bottom: 40px;
-    flex-wrap: wrap;
-  }
-  
-  .hero-content {
-    flex: 1 1 500px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-logo-container {
-    flex: 1 1 350px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    /* تأثير الحركة العائمة */
-    animation: floatLogo 4s ease-in-out infinite;
-  }
-
-  /* توهج خفيف باللون الأزرق المائل للموقع خلف الشعار */
-  .hero-logo-container::before {
-    content: "";
-    position: absolute;
-    width: 320px;
-    height: 320px;
-    background: radial-gradient(circle, rgba(14,46,87,0.06) 0%, rgba(37,211,102,0.02) 50%, transparent 70%);
-    z-index: -1;
-    border-radius: 50%;
-  }
-
-  .hero-logo-img {
-    max-width: 100%;
-    width: 360px; /* حجم الشعار */
-    height: auto;
-    /* هذا السطر السحري يقوم بإخفاء الخلفية البيضاء للصورة ودمجها مع الموقع */
-    mix-blend-mode: multiply;
-    /* زيادة التباين قليلاً لإبراز الألوان */
-    filter: contrast(1.05);
-  }
-
-  /* معالجة الوضع الليلي للشعار */
-  body.dark-mode .hero-logo-img {
-      mix-blend-mode: normal;
-      background: white;
-      border-radius: 30px;
-      padding: 15px;
-      box-shadow: 0 10px 30px rgba(255,255,255,0.05);
-  }
-
-  /* حركة طفو الشعار للأعلى والأسفل */
-  @keyframes floatLogo {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
-
-
-  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font-weight: 800; font-size: 13px; padding: 7px 15px; border-radius: 50px; margin-bottom: 20px; border: 1px solid transparent; background: linear-gradient(var(--accent-soft), var(--accent-soft)) padding-box, linear-gradient(120deg, var(--navy), var(--accent-mid), var(--navy)) border-box; box-shadow: 0 4px 18px rgba(14,46,87,.10); }
-  .hero-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--navy); }
-  .hero h2 { font-size: 44px; font-weight: 900; color: var(--navy-deep); line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 20px; }
-  .hero h2 em { font-style: normal; background: linear-gradient(120deg, var(--navy) 5%, #2f7fc4 52%, var(--navy) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-  .hero p.lead { font-size: 18px; color: var(--text); max-width: 540px; margin-bottom: 32px; }
-  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
-
-  .hero-trust { display: flex; gap: 22px; flex-wrap: wrap; padding-bottom: 24px; }
-  .hero-trust .ht { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; color: var(--text); }
-  .hero-trust svg { width: 20px; height: 20px; fill: var(--navy); }
-  
-  /* الصورة الأصلية للقسم */
-  .hero-photo { margin-top: 40px; padding-bottom: 64px; border-bottom: 1px solid var(--line); }
-  .hero-photo img { width: 100%; height: 520px; object-fit: cover; display: block; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
-
-  /* ===== SECTION ===== */
-  .section { padding: 96px 0; }
-  .section.alt { background: var(--bg-alt); transition: background-color 0.3s; }
-  .sec-head { text-align: center; max-width: 880px; margin: 0 auto 60px; }
-  .sec-eyebrow { color: var(--navy); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
-  .sec-head h2 { font-size: 30px; font-weight: 900; color: var(--navy-deep); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; margin-bottom: 16px; }
-  .sec-head p { font-size: 17px; color: var(--text); }
-
-  /* ===== STATS STRIP ===== */
-  .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  .stat-item { border-inline-start: 1px solid var(--line); padding-inline-start: 26px; }
-  .stat-item b { display: block; font-size: 36px; font-weight: 900; color: var(--navy-deep); line-height: 1.3; }
-  .stat-item span { font-size: 14px; color: var(--text-soft); font-weight: 600; }
-
-  /* ===== SERVICES ===== */
-  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-  .service-card {
-    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg);
-    overflow: hidden; display: flex; flex-direction: column; position: relative;
-    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s var(--ease-out), background-color 0.3s;
-  }
-  .service-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(23,84,160,.10), transparent 62%); opacity: 0; transition: opacity .3s var(--ease-out); }
-  .service-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: var(--radius-lg); padding: 1px; background: linear-gradient(140deg, rgba(20,72,140,0) 12%, rgba(20,72,140,.9) 45%, rgba(20,72,140,0) 88%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; opacity: 0; transition: opacity .3s var(--ease-out); }
-  .service-card .s-img { width: 100%; height: 210px; object-fit: cover; }
-  .service-card .s-content { padding: 30px 28px; display: flex; flex-direction: column; flex: 1; }
-  .service-card h3 { font-size: 20px; font-weight: 800; color: var(--navy-deep); margin-bottom: 12px; }
-  .service-card p { color: var(--text); font-size: 15px; margin-bottom: 16px; flex: 1; }
-  .service-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .tag { background: var(--bg-alt); border: 1px solid var(--line); color: var(--text); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 50px; }
-  .service-link { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font-weight: 800; font-size: 14px; }
-  .service-link svg { width: 16px; height: 16px; fill: var(--navy); transition: transform .2s; }
-  [dir="ltr"] .service-link:hover svg { transform: translateX(4px); }
-  [dir="rtl"] .service-link:hover svg { transform: translateX(-4px); }
-
-  .more-services { margin-top: 56px; }
-  .more-services h3 { font-size: 20px; font-weight: 800; color: var(--navy-deep); text-align: center; margin-bottom: 24px; }
-  .more-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .more-item { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px; display: flex; align-items: center; gap: 14px; transition: transform .2s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out), background-color 0.3s; }
-  .more-item svg { width: 34px; height: 34px; fill: var(--navy); flex-shrink: 0; }
-  .more-item b { font-size: 14px; font-weight: 800; color: var(--navy-deep); line-height: 1.5; }
-  .view-all { text-align: center; margin-top: 46px; }
-
-  /* ===== ABOUT ===== */
-  .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
-  .about-photo { position: sticky; top: 110px; }
-  .about-photo .photo { width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); object-fit: cover; height: 540px; }
-  .about-photo .quote-card { background: var(--navy); color: #fff; border-radius: 20px; padding: 24px 22px; margin-top: 18px; font-size: 14px; line-height: 1.9; position: relative; }
-  .about-photo .quote-card svg { width: 22px; height: 22px; fill: #A7BACA; margin-bottom: 8px; }
-  .about-photo .quote-card b { display: block; color: #A7BACA; font-weight: 700; margin-top: 8px; font-size: 13px; }
-
-  .feature-row { display: flex; gap: 26px; align-items: flex-start; padding: 24px 0; border-top: 1px solid var(--line); }
-  .feature-row:first-child { border-top: none; padding-top: 0; }
-  .feature-row .f-icon { width: 60px; height: 60px; flex-shrink: 0; border-radius: 16px; background: var(--navy); display: flex; align-items: center; justify-content: center; }
-  .feature-row .f-icon svg { width: 30px; height: 30px; fill: #fff; }
-  .feature-row h3 { font-size: 19px; font-weight: 800; color: var(--navy-deep); margin-bottom: 6px; }
-  .feature-row p { color: var(--text); font-size: 15px; }
-
-  /* ===== CTA BAND ===== */
-  .band { background: linear-gradient(140deg, #0A2342, #0E2E57); border-radius: var(--radius-lg); padding: 58px 56px; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; position: relative; overflow: hidden; }
-  .band::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 26px 26px; pointer-events: none; }
-  .band > * { position: relative; z-index: 1; }
-  .band h2 { font-size: 30px; font-weight: 900; line-height: 1.4; margin-bottom: 10px; }
-  .band p { color: rgba(255,255,255,.82); font-size: 16px; }
-
-  /* ===== I-SCORE ===== */
-  .iscore { background: linear-gradient(140deg, #0A2342 0%, #0E2E57 55%, #123a6b 100%); color: #fff; border-radius: var(--radius-lg); position: relative; overflow: hidden; padding: 60px 54px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-  .iscore::after { content: ""; position: absolute; bottom: -140px; left: -100px; width: 380px; height: 380px; border-radius: 50%; background: rgba(167,186,202,.10); }
-  .iscore::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px); background-size: 26px 26px; pointer-events: none; }
-  .iscore > *:not(.iscore-tool) { position: relative; z-index: 1; }
-  .iscore-list li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; }
-  .iscore-list li svg { width: 22px; height: 22px; fill: #A7BACA; flex-shrink: 0; margin-top: 4px; }
-  .iscore-list li b { font-weight: 700; font-size: 15px; display: block; color: #fff; }
-  .iscore-list li small { font-weight: 400; color: rgba(255,255,255,.65); font-size: 13px; }
-  .iscore .btn-light { background: #fff !important; color: #0E2E57 !important; border-color: transparent; }
-
-  .iscore-tool { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 22px; padding: 32px; position: relative; z-index: 1; }
-  .iscore-tool h3 { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 8px; }
-  .iscore-tool p { font-size: 14px; color: rgba(255,255,255,.78); margin-bottom: 20px; }
-  .iscore-tool .t-label { font-size: 12px; color: #A7BACA; font-weight: 600; margin-bottom: 6px; }
-  .bw-track { height: 12px; background: rgba(255,255,255,.14); border-radius: 50px; overflow: hidden; margin-bottom: 18px; }
-  .bw-fill { height: 100%; width: 45%; background: linear-gradient(90deg, #A7BACA, #DAE2E8); border-radius: 50px; }
-  .checks li { display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 13px; color: rgba(255,255,255,.85); font-weight: 600; }
-  .checks svg { width: 18px; height: 18px; fill: #A7BACA; }
-  .iscore-tool .btn { width: 100%; margin-top: 8px; }
-
-  /* ===== CALCULATOR ===== */
-  .calc-wrap { max-width: 860px; margin: 0 auto; background: var(--bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--line); overflow: hidden; transition: background-color 0.3s; }
-  .calc-head { padding: 36px 40px 0; text-align: center; }
-  .calc-head h3 { font-size: 26px; font-weight: 900; color: var(--navy-deep); margin-bottom: 8px; }
-  .calc-head p { color: var(--text-soft); font-size: 14px; }
-  .calc-body { padding: 28px 40px 38px; }
-  .calc-tabs { display: flex; gap: 10px; margin-bottom: 24px; }
-  .calc-tab { padding: 10px 22px; border-radius: 50px; border: 1px solid var(--line); background: var(--bg); font-family: inherit; font-weight: 800; font-size: 14px; color: var(--text); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
-  .calc-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; margin-bottom: 26px; }
-  .field label { display: block; font-weight: 700; font-size: 13px; color: var(--navy-deep); margin-bottom: 8px; }
-  .field label small { color: var(--text-soft); font-weight: 400; }
-  .field input, .field select { width: 100%; padding: 13px 16px; border: 1.5px solid var(--line); border-radius: 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--navy-deep); transition: border-color .2s, background-color .2s, box-shadow .2s; outline: none; background: var(--bg-alt); }
-  .field input:focus, .field select:focus { border-color: var(--navy); background: var(--bg); box-shadow: 0 0 0 4px rgba(14,46,87,.06); }
-  .field .prefix { position: relative; }
-  .field .prefix input { padding-inline-start: 62px; }
-  .field .prefix span { position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); background: var(--navy); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
-  .calc-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-  .calc-result { display: none; margin-top: 26px; background: var(--bg-alt); border-radius: 18px; padding: 24px 28px; border: 1px solid var(--line); }
-  .calc-result.show { display: block; animation: fadeUp .4s var(--ease-out); }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-  .res-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
-  .res-row:last-child { border: none; }
-  .res-row .k { color: var(--text); font-weight: 600; }
-  .res-row .v { font-weight: 800; color: var(--navy-deep); text-align: end; }
-  .res-row.highlight .v { color: var(--navy); font-size: 18px; }
-  .res-note { margin-top: 10px; font-size: 12px; color: var(--text-soft); text-align: center; }
-  .calc-result .cta { margin-top: 18px; text-align: center; }
-
-  /* ===== CONTACT ===== */
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
-  .contact-info h3 { font-size: 26px; font-weight: 900; color: var(--navy-deep); margin-bottom: 8px; }
-  .contact-info > p { color: var(--text); margin-bottom: 26px; }
-  .info-item { display: flex; gap: 18px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .info-item:first-of-type { border-top: 1px solid var(--line); }
-  .info-item .i-icon { width: 52px; height: 52px; flex-shrink: 0; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
-  .info-item .i-icon svg { width: 26px; height: 26px; fill: var(--navy); }
-  .info-item h4 { font-size: 14px; font-weight: 800; color: var(--navy-deep); margin-bottom: 2px; }
-  .info-item a, .info-item .va { font-size: 16px; color: var(--text); font-weight: 700; }
-  .info-item a:hover { color: var(--navy); }
-
-  .contact-form { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 36px; transition: background-color 0.3s; }
-  .contact-form h3 { font-size: 21px; font-weight: 900; color: var(--navy-deep); margin-bottom: 6px; }
-  .contact-form > p { color: var(--text-soft); font-size: 14px; margin-bottom: 22px; }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .f-field { margin-bottom: 14px; }
-  .f-field input, .f-field textarea, .f-field select { width: 100%; padding: 13px 16px; border: 1.5px solid var(--line); border-radius: 14px; font-family: inherit; font-size: 15px; color: var(--navy-deep); background: var(--bg-alt); outline: none; transition: border-color .2s, background-color .2s, box-shadow .2s; }
-  .f-field input:focus, .f-field textarea:focus, .f-field select:focus { border-color: var(--navy); background: var(--bg); box-shadow: 0 0 0 4px rgba(14,46,87,.06); }
-  .f-field textarea { resize: vertical; min-height: 100px; }
-  .privacy-note { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: var(--text-soft); margin-top: 14px; }
-  .privacy-note svg { width: 18px; height: 18px; fill: var(--navy); flex-shrink: 0; margin-top: 3px; }
-
-  /* ===== FOOTER ===== */
-  footer { border-top: 1px solid var(--line); background: var(--bg); padding-top: 64px; transition: background-color 0.3s; }
-  .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 44px; padding-bottom: 48px; }
-  .footer-brand h3 { color: var(--navy-deep); font-size: 18px; font-weight: 800; margin-bottom: 10px; }
-  .footer-brand p { font-size: 14px; color: var(--text-soft); }
-  .footer-col h4 { color: var(--navy-deep); font-size: 15px; font-weight: 800; margin-bottom: 18px; }
-  .footer-col ul li { padding: 6px 0; }
-  .footer-col ul li a { font-size: 14px; color: var(--text); transition: color .2s; }
-  .footer-col ul li a:hover { color: var(--navy); }
-  .footer-contact li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--text); }
-  .footer-contact li svg { width: 18px; height: 18px; fill: var(--navy); flex-shrink: 0; margin-top: 5px; }
-  .footer-bottom { border-top: 1px solid var(--line); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--text-soft); }
-  .footer-bottom a { color: var(--navy); font-weight: 700; }
-
-  /* ===== FLOATING ===== */
-  .wa-float { position: fixed; bottom: 24px; left: 24px; width: 58px; height: 58px; background: var(--whatsapp); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 34px rgba(37,211,102,.4); z-index: 200; transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out); }
-  .wa-float svg { width: 30px; height: 30px; fill: #fff; }
-  .scroll-top { position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px; background: var(--navy); border: none; border-radius: 14px; color: #fff; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(14,46,87,.35); z-index: 200; }
-  .scroll-top.show { display: flex; }
-  .scroll-top svg { width: 22px; height: 22px; fill: #fff; transform: rotate(180deg); }
-
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .45s var(--ease-out), transform .45s var(--ease-out); }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* ===== MOTION (gated hovers, press feedback, reduced motion) ===== */
-  @keyframes btnShine { 0%, 58% { left: -70%; } 88%, 100% { left: 130%; } }
-  @media (hover: hover) and (pointer: fine) {
-    .btn-navy:hover { background: #12365f; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(14,46,87,.28); }
-    .btn-light:hover { border-color: var(--navy); transform: translateY(-2px); }
-    .btn-whatsapp:hover { background: #1fb457; transform: translateY(-2px); }
-    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,.15); }
-    .iscore .btn-light:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.18); }
-    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
-    .service-card:hover::before, .service-card:hover::after { opacity: 1; }
-    .more-item:hover { border-color: var(--navy); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
-    .wa-float:hover { transform: scale(1.08); }
-  }
-  .btn:active { transform: scale(0.97); }
-  .calc-tab:active { transform: scale(0.96); }
-  .wa-float:active { transform: scale(0.92); }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-    .btn-navy::after { display: none; }
-    .reveal { opacity: 1; transform: none; }
-  }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 1080px) {
-    .iscore, .contact-grid, .about-grid { grid-template-columns: 1fr; gap: 44px; }
-    .about-photo { position: static; }
-    .about-photo .photo { height: 420px; }
-    .menu-toggle { display: block; }
-    nav { position: absolute; top: 100%; right: 0; left: 0; background: var(--bg); box-shadow: 0 20px 40px rgba(9,19,38,.10); display: none; padding: 14px 24px 20px; border-bottom: 1px solid var(--line); }
-    nav.open { display: block; }
-    nav ul { flex-direction: column; gap: 4px; align-items: stretch; }
-    nav ul li a { text-align: center; }
-    .nav-cta .btn-navy { display: none; }
-    .hero h2 { font-size: 40px; }
-    .sec-head h2 { font-size: 27px; }
-    .stats-strip { grid-template-columns: repeat(2, 1fr); gap: 26px; }
-    .stat-item:nth-child(3) { border-inline-start: none; }
-    .section { padding: 72px 0; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-    .more-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  
-  @media (max-width: 991px) {
-    .hero-wrapper { 
-      flex-direction: column-reverse; 
-      text-align: center; 
-    }
-    .hero-logo-img { width: 280px; }
-    .hero-head.hero-content .hero-actions { justify-content: center; }
-    .hero-head.hero-content .hero-trust { justify-content: center; }
-    .hero-head.hero-content p.lead { margin: 0 auto 32px; }
-  }
-
-  @media (max-width: 640px) {
-    .container { padding: 0 18px; }
-    .brand-text p { display: none; }
-    .brand-text h1 { font-size: 15px; }
-    .hero { padding-top: 48px; }
-    .hero h2 { font-size: 30px; }
-    .hero p.lead { font-size: 16px; }
-    .hero-photo img { height: 280px; }
-    .hero-photo { margin-top: 44px; }
-    .services-grid, .calc-grid, .form-grid, .footer-grid { grid-template-columns: 1fr; }
-    .more-grid { grid-template-columns: 1fr; }
-    .sec-head h2 { font-size: 28px; }
-    .iscore, .band { padding: 36px 24px; }
-    .band h2 { font-size: 25px; }
-    .calc-body { padding: 22px 20px 28px; }
-    .calc-head { padding: 26px 20px 0; }
-    .contact-form { padding: 26px 20px; }
-    .feature-row { flex-direction: column; gap: 16px; }
-    .hero-actions .btn { flex: 1 1 100%; }
-    .topbar .container > div:last-child span { margin-inline-end: 0; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Taswya · Debt settlement and bank statement review">تسوية | تسوية المديونيات البنكية وتحليل كشوف الحساب</title>
+  <meta name="description" data-en-content="Banking advisory for individuals and businesses in arrears. We review bank statements and negotiate with banks and finance companies on settlement or rescheduling." content="خبرة مصرفية لمساعدة الأفراد والشركات في تحليل مديونياتهم المتعثرة والتفاوض مع البنوك وشركات التمويل على تسوية أو إعادة جدولة.">
+  <link rel="canonical" href="https://taswya.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" data-en-content="en_US" content="ar_EG">
+  <meta property="og:url" content="https://taswya.github.io/">
+  <meta property="og:title" data-en-content="Taswya · Banking expertise for debt settlement" content="تسوية | خبرة مصرفية للمديونيات المتعثرة">
+  <meta property="og:description" data-en-content="Bank statement review and negotiations with banks and finance companies." content="تحليل المديونية من واقع كشوف الحساب والتفاوض مع البنوك وشركات التمويل.">
+  <meta property="og:image" content="https://taswya.github.io/settlement-consultation.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="taswya-icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="preferences.css">
+  <script src="preferences.js"></script>
+  <script defer src="site.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main" data-en="Skip to content">انتقل إلى المحتوى</a>
+  <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.7-.8L4 20l.8-4.2A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 11.5h8m-8 3h5"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7l-4-4Zm0 0v5h4M9 12h6m-6 4h6"/></symbol>
+    <symbol id="icon-bank" viewBox="0 0 24 24"><path d="M3 9h18l-9-6-9 6Zm1 12h16M6 17v-5m6 5v-5m6 5v-5"/></symbol>
+    <symbol id="icon-scale" viewBox="0 0 24 24"><path d="M12 3v17m-5 0h10M4 7h16M4 7l-2 7h4L4 7Zm16 0-2 7h4l-2-7Z"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
 
-  <!-- ===== TOP BAR ===== -->
-  <div class="topbar">
-    <div class="container">
-      <div>
-        <span>
-          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-          <span>17 شارع مجلس الشعب – ميدان لاظوغلى – وسط البلد – القاهرة</span>
-        </span>
-      </div>
-      <div>
-        <span>
-          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-          <a dir="ltr" href="tel:+201112825856">01112825856</a>
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          <a dir="ltr" href="mailto:taswya.co@outlook.com">taswya.co@outlook.com</a>
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== HEADER ===== -->
-  <header>
-    <div class="container nav-wrap">
-      <div class="brand">
-        <div class="brand-text">
-          <h1 id="brandTitle" aria-label="مكتب تسوية مديونيات العملاء">مكتب تسوية مديونيات العملاء</h1>
-          <p>تسوية المديونيات البنكية لدى البنوك وشركات التمويل</p>
-        </div>
-      </div>
-      <button class="menu-toggle" aria-label="القائمة" onclick="toggleMenu()">
-        <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
-      </button>
-      <nav id="main-nav">
-        <ul>
-          <li><a href="#home" class="active">الرئيسية</a></li>
-          <li><a href="#services">خدماتنا</a></li>
-          <li><a href="#about">من نحن</a></li>
-          <li><a href="#iscore">الآيسكور</a></li>
-          <li><a href="#calculator">الحاسبة</a></li>
-          <li><a href="#contact">اتصل بنا</a></li>
-        </ul>
+  <header class="site-header" id="top">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#home">
+        <img src="taswya-icon.png" width="44" height="44" alt="">
+        <span><strong data-en="Taswya">تسوية</strong><small data-en="Banking advisory">خبرة مصرفية متخصصة</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي" data-en-label="Main navigation">
+        <a href="#home" aria-current="location" data-en="Home">الرئيسية</a>
+        <a href="#services" data-en="Services">الخدمات</a>
+        <a href="#institutions" data-en="Lenders">جهات التمويل</a>
+        <a href="#about" data-en="How it works">كيف نعمل</a>
+        <a href="#calculator" data-en="Assessment tools">أدوات التقييم</a>
+        <a href="#contact" data-en="Contact">التواصل</a>
       </nav>
-      <div class="nav-cta">
-        <!-- زر الوضع الليلي/النهاري -->
-        <button class="theme-toggle" onclick="toggleTheme()" aria-label="تغيير المظهر">
-          <svg id="theme-icon" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
+      <div class="nav-actions">
+        <div class="site-preferences" data-preferences hidden></div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="فتح القائمة">
+          <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
         </button>
-        <a href="https://wa.me/201112825856?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D8%A9%20%D9%85%D8%AF%D9%8A%D9%88%D9%86%D9%8A%D8%A7%D8%AA%D9%8A" target="_blank" rel="noopener" class="btn btn-navy">استشارة مجانية</a>
       </div>
     </div>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="hero-wrapper">
-        
-        <!-- النص والأزرار (الجزء الأيمن) -->
-        <div class="hero-head hero-content">
-          <div class="hero-eyebrow">تسوية المديونيات | الآيسكور | المحاكم الاقتصادية</div>
-          <h2>
-            <span>مديونيتك البنكية،</span>
-            <em>تُسوى بشكل مثالي.</em>
-          </h2>
-          <p class="lead">نساعدك في تسوية مديونياتك البنكية وإعادة الجدولة لدى البنوك وشركات التمويل، مع تعديل وتحسين الآيسكور (I-Score) وإدارة النزاعات البنكية أمام المحاكم الاقتصادية.</p>
-          <div class="hero-actions">
-            <a href="#calculator" class="btn btn-navy">
-              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7 7h2v2H7V7zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm10 2h-6v-2h6v2zm0-4h-6v-2h6v2zm0-4h-6V7h6v2z"/></svg>
-              <span>احسب الوفر المتوقع</span>
-            </a>
-            <a href="#services" class="btn btn-light">تعرّف على خدماتنا</a>
-          </div>
-          <div class="hero-trust">
-            <div class="ht"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg><span>استشارات سرية وآمنة</span></div>
-            <div class="ht"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><span>فريق متخصص</span></div>
-            <div class="ht"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-8 8z"/></svg><span>حلول مخصصة وقانونية</span></div>
-          </div>
-        </div>
-
-        <!-- الشعار المدمج (الجزء الأيسر) -->
-        <div class="hero-logo-container">
-          <img src="شعار تسوية.jpeg" alt="شعار مكتب تسوية مديونيات العملاء" class="hero-logo-img">
-        </div>
-        
-      </div>
-
-      <!-- الصورة الأصلية التي تم استرجاعها -->
-      <div class="hero-photo">
-        <img src="1.png" alt="تسوية مديونيات بنكية" loading="eager">
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== STATS STRIP ===== -->
-  <section class="section" style="padding-top:0px; padding-bottom:0;">
-    <div class="container">
-      <div class="stats-strip">
-        <div class="stat-item"><b>تسوية</b><span>المديونيات وإعادة الجدولة</span></div>
-        <div class="stat-item"><b>I-Score</b><span>تعديل وتحسين المؤشر الائتماني</span></div>
-        <div class="stat-item"><b>فوائد</b><span>إسقاط فوائد التأخير والغرامات</span></div>
-        <div class="stat-item"><b>قانوني</b><span>تمثيل أمام المحاكم الاقتصادية</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SERVICES ===== -->
-  <section class="section alt" id="services">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-eyebrow">خدماتنا</div>
-        <h2>باقة متكاملة من الخدمات المصرفية والتمويلية البنكية</h2>
-        <p>خبرة واسعة في القوانين الاقتصادية المصرفية، ونتعامل مباشرة مع المحاكم الاقتصادية والجهات التمويلية وخبراء المحكمة لحماية حقوق عملائنا.</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card reveal">
-          <img src="2.png" alt="" class="s-img" loading="lazy">
-          <div class="s-content">
-            <h3>تسوية المديونيات وإعادة الجدولة</h3>
-            <p>التفاوض مع البنوك وشركات التمويل لإعادة جدولة مديونياتك المتعثرة، تخفيض وإسقاط فوائد التأخير، والوصول لأفضل الصيغ القانونية والمصرفية.</p>
-            <div class="service-tags">
-              <span class="tag">إعادة جدولة</span>
-              <span class="tag">إسقاط فوائد</span>
-              <span class="tag">دفعة واحدة أو أقساط</span>
-            </div>
-            <a href="#contact" class="service-link"><span>اطلب الخدمة</span> <svg viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="service-card reveal">
-          <img src="3.png" alt="" class="s-img" loading="lazy">
-          <div class="s-content">
-            <h3>تعديل وتحسين الآيسكور (I-Score)</h3>
-            <p>فحص تقرير الآيسكور وتحليل الجدارة الائتمانية، رفع اسمك من القوائم السلبية، وتعديل درجتك الائتمانية بخطوات رسمية وقانونية.</p>
-            <div class="service-tags">
-              <span class="tag">تحليل التقرير</span>
-              <span class="tag">رفع التعثر</span>
-              <span class="tag">تحسين الدرجة</span>
-            </div>
-            <a href="#iscore" class="service-link"><span>افحص مؤشرك الائتماني</span> <svg viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></a>
-          </div>
-        </div>
-
-        <div class="service-card reveal">
-          <img src="4.png" alt="" class="s-img" loading="lazy">
-          <div class="s-content">
-            <h3>حماية حقوق العملاء والقضايا المرفوعة</h3>
-            <p>في ظل التوسع المصرفي قد يقع العملاء ضحية إجراءات غير منصفة أو تعسفية، نقدم الدعم القانوني للدفاع عن حقوقك أمام القضاء والجهات الرقابية.</p>
-            <div class="service-tags">
-              <span class="tag">دفاع قانوني</span>
-              <span class="tag">نزاعات بنكية</span>
-              <span class="tag">إجراءات تعسفية</span>
-            </div>
-            <a href="#contact" class="service-link"><span>احمِ حقوقك القانونية</span> <svg viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="more-services">
-        <h3>المزيد من الخدمات المتخصصة</h3>
-        <div class="more-grid">
-          <div class="more-item reveal">
-            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5v-3.5L12 18.5 2 13.5V17zm0-6l10 5 10-5v-3.5L12 13.5 2 8.5V11z"/></svg>
-            <b>قضايا الإفلاس والتبديد وتعويضات التأمين</b>
-          </div>
-          <div class="more-item reveal">
-            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-            <b>الدفاع أمام الجهات الرقابية والمحاكم الاقتصادية</b>
-          </div>
-          <div class="more-item reveal">
-            <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
-            <b>مبادرات البنك المركزي المخفضة للفوائد</b>
-          </div>
-          <div class="more-item reveal">
-            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <b>إدارة القروض والتسهيلات والمفاوضات البنكية</b>
-          </div>
-        </div>
-      </div>
-
-      <div class="view-all">
-        <a href="https://wa.me/201112825856?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D8%AD%D8%A7%D9%84%D8%AA%D9%8A%20%D8%A7%D9%84%D8%A8%D9%86%D9%83%D9%8A%D8%A9" target="_blank" rel="noopener" class="btn btn-navy">
-          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          <span>احصل على دراسة مجانية لموقفك</span>
+  <main id="main">
+    <section class="wrap hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-en="For individuals and businesses behind on payments">للأفراد والشركات المتعثرة في السداد</p>
+        <h1 class="heading-1" id="hero-title"><span data-en="Debt settlement">تسوية المديونيات</span><br><span class="hero-accent" data-en="Backed by banking expertise">بخبرة مصرفية</span></h1>
+        <p class="hero-intro" data-en="We review your statements to clarify what you owe and negotiate with banks and finance companies toward an agreement that works for both sides.">نراجع كشوف حسابك لفهم المبلغ المطالب به، ونتفاوض مع البنوك وشركات التمويل للوصول إلى اتفاق يناسب الطرفين.</p>
+        <a class="button" href="#contact">
+          <svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>
+          <span data-en="Request a consultation">اطلب استشارة</span>
         </a>
+        <p class="hero-proof"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span data-en="Each case starts with a review of your documents">دراسة كل حالة من واقع مستنداتها</span></p>
       </div>
-    </div>
-  </section>
+      <figure class="hero-visual">
+        <img src="settlement-consultation.jpg" width="1440" height="960" fetchpriority="high" alt="متخصصان يراجعان مستندات مصرفية على طاولة اجتماع" data-en-alt="Two professionals reviewing bank documents at a meeting table">
+        <figcaption><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg><span data-en="From statement review to settlement talks">من كشف الحساب إلى مائدة التفاوض</span></figcaption>
+      </figure>
+    </section>
 
-  <!-- ===== ABOUT ===== -->
-  <section class="section" id="about">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-eyebrow">من نحن؟</div>
-        <h2>ميزة مكتب تسوية مديونيات العملاء</h2>
-        <p>نحن نقطة التحول الحاسمة في رحلتك المصرفية. فريق يجمع بين الخبرة المصرفية والاحترافية والفكر العصري وفقاً لقانون البنك المركزي المصري وقانون حماية حقوق العملاء.</p>
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-en="Our services">خدماتنا</p>
+          <h2 class="heading-2" id="services-title" data-en="How we can help with your debt">كيف نساعدك في ملف المديونية</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></span>
+            <h3 class="heading-5" data-en="Bank statement review">تحليل كشوف الحساب</h3>
+            <p data-en="We review principal, interest, fees and payments, and flag items the lender needs to clarify.">نراجع أصل المديونية والفوائد والرسوم والمدفوعات، ونحدد البنود التي تحتاج إلى توضيح من جهة التمويل.</p>
+          </article>
+          <article class="service-card">
+            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-bank"></use></svg></span>
+            <h3 class="heading-5" data-en="Negotiation and rescheduling">التفاوض وإعادة الجدولة</h3>
+            <p data-en="We assess what you can repay and prepare a settlement proposal or payment schedule to discuss with the lender.">ندرس قدرة السداد ونعدّ مقترح تسوية أو جدول دفعات لمناقشته مع البنك أو شركة التمويل.</p>
+          </article>
+          <article class="service-card">
+            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-scale"></use></svg></span>
+            <h3 class="heading-5" data-en="Economic Court cases">ملفات المحاكم الاقتصادية</h3>
+            <p data-en="We prepare the financial analysis and documents for the dispute and attend Economic Court proceedings when the case requires it.">نعد التحليل والمستندات المالية اللازمة للنزاع، ونحضر أمام المحكمة الاقتصادية عند الحاجة بحسب متطلبات القضية.</p>
+          </article>
+        </div>
       </div>
-      <div class="about-grid">
-        <div class="about-photo">
-          <img src="5.png" alt="فريق العمل" class="photo" loading="lazy">
-          <div class="quote-card">
-            <svg viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
-            <span>الاستشارات محمية بالسرية التامة بالاضافه الى الخبرة المصرفية والالتزام بالقوانين والقرارات المنظمة لأعمال البنوك.</span>
-            <b>إدارة المكتب</b>
+    </section>
+
+    <section class="section institutions" id="institutions" aria-labelledby="institutions-title">
+      <div class="wrap">
+        <div class="institutions-head">
+          <div class="section-head">
+            <h2 class="heading-2" id="institutions-title" data-en="Banks and finance companies">البنوك وشركات التمويل</h2>
+            <p class="muted" data-en="We can help you review debts and negotiate repayment with lenders such as those listed here.">نساعدك في مراجعة المديونية والتفاوض على السداد مع جهات التمويل، ومنها الجهات المذكورة هنا.</p>
+          </div>
+          <button class="button button-outline ticker-toggle" type="button" aria-controls="institution-ticker" hidden></button>
+        </div>
+        <div class="institution-ticker" id="institution-ticker" aria-hidden="true" hidden>
+          <div class="institution-lane">
+            <h3 data-en="Banks">البنوك</h3>
+            <div class="institution-window"><div class="institution-track" data-lane="banks" style="--ticker-duration: 105s"></div></div>
+          </div>
+          <div class="institution-lane">
+            <h3 data-en="Finance companies">شركات التمويل</h3>
+            <div class="institution-window"><div class="institution-track" data-lane="finance" style="--ticker-duration: 115s"></div></div>
           </div>
         </div>
-        <div>
-          <div class="feature-row">
-            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
-            <div>
-              <h3>سرية وأمان مطلق</h3>
-              <p>استشارات محمية بالسرية التامة مع الحفاظ الكامل على خصوصية حساباتك المالية وبياناتك المصرفية أمام أي جهة.</p>
+        <details class="institutions-directory">
+          <summary data-en="View the full list of banks and finance companies">اعرض كل البنوك وشركات التمويل</summary>
+          <div class="directory-grid">
+            <section data-group="banks">
+              <h3 data-en="Banks">البنوك</h3>
+              <ul class="directory-list">
+                <li data-en="Banque Misr">بنك مصر</li>
+                <li data-en="National Bank of Egypt">البنك الأهلي المصري</li>
+                <li data-en="Egyptian Arab Land Bank">البنك العقاري المصري العربي</li>
+                <li data-en="Agricultural Bank of Egypt">البنك الزراعي المصري</li>
+                <li data-en="Industrial Development Bank">بنك التنمية الصناعية</li>
+                <li data-en="Banque du Caire">بنك القاهرة</li>
+                <li data-en="The United Bank">المصرف المتحد</li>
+                <li data-en="ALEXBANK">بنك الإسكندرية</li>
+                <li data-en="MIDBANK">ميدبنك</li>
+                <li data-en="Commercial International Bank (CIB)">البنك التجاري الدولي (CIB)</li>
+                <li data-en="Attijariwafa Bank Egypt">التجاري وفا بنك إيجيبت</li>
+                <li data-en="saib">بنك الشركة المصرفية العربية الدولية (saib)</li>
+                <li data-en="Crédit Agricole Egypt">كريدي أجريكول مصر</li>
+                <li data-en="Emirates NBD">بنك الإمارات دبي الوطني</li>
+                <li data-en="Suez Canal Bank">بنك قناة السويس</li>
+                <li data-en="QNB Alahli">بنك قطر الوطني الأهلي (QNB)</li>
+                <li data-en="Arab Investment Bank">بنك الاستثمار العربي</li>
+                <li data-en="Al Ahli Bank of Kuwait Egypt">البنك الأهلي الكويتي مصر</li>
+                <li data-en="First Abu Dhabi Bank Misr">بنك أبوظبي الأول مصر</li>
+                <li data-en="Ahli United Bank (Egypt)">البنك الأهلي المتحد (مصر)</li>
+                <li data-en="Faisal Islamic Bank of Egypt">بنك فيصل الإسلامي المصري</li>
+                <li data-en="Housing and Development Bank">بنك التعمير والإسكان</li>
+                <li data-en="Al Baraka Bank Egypt">بنك البركة مصر</li>
+                <li data-en="National Bank of Kuwait Egypt">بنك الكويت الوطني مصر</li>
+                <li data-en="Abu Dhabi Islamic Bank Egypt">مصرف أبوظبي الإسلامي مصر</li>
+                <li data-en="Abu Dhabi Commercial Bank Egypt">بنك أبوظبي التجاري مصر</li>
+                <li data-en="Egyptian Gulf Bank (EGBANK)">البنك المصري الخليجي (EGBANK)</li>
+                <li data-en="Arab African International Bank">البنك العربي الأفريقي الدولي</li>
+                <li data-en="HSBC Egypt">بنك إتش إس بي سي مصر</li>
+                <li data-en="Bank ABC Egypt">بنك المؤسسة العربية المصرفية مصر</li>
+                <li data-en="Export Development Bank of Egypt">البنك المصري لتنمية الصادرات</li>
+                <li data-en="Arab International Bank">المصرف العربي الدولي</li>
+                <li data-en="Citibank Egypt">سيتي بنك مصر</li>
+                <li data-en="Arab Bank">البنك العربي</li>
+                <li data-en="Mashreq Bank">بنك المشرق</li>
+                <li data-en="National Bank of Greece">البنك الأهلي اليوناني</li>
+                <li data-en="Standard Chartered Bank">بنك ستاندرد تشارترد</li>
+              </ul>
+            </section>
+            <section data-group="finance">
+              <h3 data-en="Consumer finance (installments)">التمويل الاستهلاكي (التقسيط)</h3>
+              <ul class="directory-list">
+                <li data-en="Contact Consumer Finance">كونتكت للتمويل الاستهلاكي</li>
+                <li data-en="valU">فاليو (valU)</li>
+                <li data-en="Halan">حالًا</li>
+                <li data-en="Souhoola (CI Consumer Finance)">سهولة (CI Consumer Finance)</li>
+                <li data-en="Forsa">فرصة</li>
+                <li data-en="BLNK">بلنك</li>
+                <li data-en="Premium International">بريميوم إنترناشونال</li>
+                <li data-en="Abdul Latif Jameel Finance">عبد اللطيف جميل للتمويل</li>
+                <li data-en="B.TECH">بي تك</li>
+                <li data-en="Mashroey">مشروعي</li>
+                <li data-en="Drive">درايف</li>
+              </ul>
+            </section>
+            <section data-group="finance">
+              <h3 data-en="Microfinance">التمويل متناهي الصغر</h3>
+              <ul class="directory-list">
+                <li data-en="Tasaheel">تساهيل</li>
+                <li data-en="Reefy">ريفي</li>
+                <li data-en="Tanmeyah">تنمية</li>
+                <li data-en="Aman Microfinance">أمان للتمويل متناهي الصغر</li>
+                <li data-en="Tamweely">تمويلي</li>
+                <li data-en="Sandah">سندة</li>
+                <li data-en="Fawry Finance">فوري للتمويل</li>
+                <li data-en="Al Oula">الأولى</li>
+                <li data-en="Vitas Egypt">فيتاس مصر</li>
+                <li data-en="Pharos">فاروس</li>
+                <li data-en="Cash">كاش</li>
+                <li data-en="Tamkeen (Al Ahly Capital)">تمكين (الأهلي كابيتال)</li>
+                <li data-en="Bedayti">بدايتي</li>
+                <li data-en="Al Khair">الخير</li>
+              </ul>
+            </section>
+            <section data-group="finance">
+              <h3 data-en="Mortgage finance">التمويل العقاري</h3>
+              <ul class="directory-list">
+                <li data-en="Al Ahly Mortgage Finance (AMF)">الأهلي للتمويل العقاري (AMF)</li>
+                <li data-en="El Taamir Mortgage Finance (Al Oula)">التعمير للتمويل العقاري (الأولى)</li>
+                <li data-en="Tamweel Mortgage Finance">تمويل للتمويل العقاري</li>
+                <li data-en="Amlak Mortgage Finance">أملاك للتمويل العقاري</li>
+                <li data-en="Contact Mortgage Finance">كونتكت للتمويل العقاري</li>
+                <li data-en="Arab African Mortgage Finance">العربي الأفريقي للتمويل العقاري</li>
+              </ul>
+            </section>
+            <section data-group="finance">
+              <h3 data-en="Leasing and factoring">التأجير التمويلي والتخصيم</h3>
+              <ul class="directory-list">
+                <li data-en="EFG Hermes Financing Solutions">المجموعة المالية هيرميس للحلول التمويلية (EFG Hermes)</li>
+                <li data-en="Al Tawfeek Leasing (A.T. Lease)">التوفيق للتأجير التمويلي (A.T. Lease)</li>
+                <li data-en="Cairo Leasing Corporation (CLC)">القاهرة للتأجير التمويلي (CLC)</li>
+                <li data-en="Enmaa Finance">إنماء للتمويل</li>
+                <li data-en="Abu Dhabi Islamic Finance (ADIFinance)">أبوظبي الإسلامي للتمويل (ADIFinance)</li>
+                <li data-en="United Finance">يونايتد للتمويل</li>
+                <li data-en="Contact Factoring">كونتكت للتخصيم</li>
+              </ul>
+            </section>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section approach" id="about" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="approach-grid">
+          <div>
+            <div class="section-head">
+              <p class="eyebrow" data-en="How it works">كيف نعمل</p>
+              <h2 class="heading-2" id="approach-title" data-en="From statement review to negotiation">من مراجعة الحساب إلى التفاوض</h2>
             </div>
+            <ol class="steps">
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><div><h3 data-en="Understand your situation">نفهم موقفك الحالي</h3><p data-en="We identify the lender, the stage of arrears and the documents available.">نحدد جهة التمويل ومرحلة التعثر والمستندات المتاحة.</p></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><div><h3 data-en="Review what you owe">نراجع تفاصيل المديونية</h3><p data-en="We compare the claim with your statements and payments and explain how it adds up.">نطابق المطالبة مع كشوف الحساب والمدفوعات ونوضح بنودها.</p></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><div><h3 data-en="Discuss a repayment proposal">نناقش مقترح السداد</h3><p data-en="We put a proposal to the lender and follow up on their response.">نعرض مقترحًا قابلًا للنقاش على جهة التمويل ونتابع ردها.</p></div></li>
+            </ol>
           </div>
-          <div class="feature-row">
-            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
-            <div>
-              <h3>إشراف مالي وقانوني متخصص</h3>
-              <p>نخبة من المستشارين الماليين والمحامين المتخصصين في قضايا البنوك لتمثيلك بثقة أمام القضاء والجهات الرقابية.</p>
-            </div>
-          </div>
-          <div class="feature-row">
-            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.6-6.3 4.6L8 13.8 2 9.2h7.6z"/></svg></div>
-            <div>
-              <h3>استعادة الاستقرار المالي والسيولة</h3>
-              <p>نساعدك على عبور الأزمات البنكية، إسقاط فوائد التأخير، والوصول لأفضل الصيغ القانونية والمصرفية لاستعادة عافيتك المالية.</p>
-            </div>
-          </div>
-          <div class="feature-row">
-            <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-8 8z"/></svg></div>
-            <div>
-              <h3>حلول مبتكرة ومخصصة للأفراد والشركات</h3>
-              <p>منظومة شاملة: تسوية المديونيات، التفاوض مع البنوك وشركات التمويل، إدارة القروض والتسهيلات، والدعم المحاسبي في القضايا البنكية.</p>
-            </div>
-          </div>
+          <img class="approach-photo" src="statement-review.jpg" width="1100" height="733" loading="lazy" alt="كشوف حساب وآلة حاسبة على مكتب أثناء المراجعة" data-en-alt="Bank statements and a calculator on a desk during a financial review">
         </div>
+        <h3 class="tagline heading-2"><span data-en="A clear picture of your debt">وضوح في تفاصيل المديونية</span><span data-en="A basis for negotiating repayment">وأساس للتفاوض على السداد</span></h3>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== MUBADARAT BAND ===== -->
-  <section class="section alt" style="padding-top:48px; padding-bottom:80px;">
-    <div class="container">
-      <div class="band reveal">
-        <div>
-          <h2>الاستفادة من مبادرات البنك المركزي المصري</h2>
-          <p>تخفيض الفوائد البنكية وإجراء جدولات تمويلية تيسر عليك السداد وفقاً لمعايير وشروط محددة لدفع عجلة الاقتصاد.</p>
+    <section class="section" id="calculator" aria-labelledby="tools-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow" data-en="Assessment tools">أدوات التقييم</p>
+          <h2 class="heading-2" id="tools-title" data-en="Tools to understand your financial position">أدوات لفهم موقفك المالي</h2>
         </div>
-        <a href="https://wa.me/201112825856?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%A7%D8%AF%D8%A9%20%D9%85%D9%86%20%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%86%D9%83%20%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A" target="_blank" rel="noopener" class="btn btn-white">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5v-3.5L12 18.5 2 13.5V17zm0-6l10 5 10-5v-3.5L12 13.5 2 8.5V11z"/></svg>
-          <span>اعرف المبادرات المتاحة لك</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== I-SCORE ===== -->
-  <section class="section" id="iscore" style="padding-top:0;">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-eyebrow">فحص التقرير الائتماني</div>
-        <h2>فحص تقرير الآيسكور (I-Score) وتحليل الجدارة الائتمانية</h2>
-        <p>قم برفع تقرير الآيسكور الخاص بك أو استخدم الأداة الذكية لفحص التاريخ الائتماني وتحديد نقاط القوة والضعف.</p>
-      </div>
-      <div class="iscore">
-        <div>
-          <ul class="iscore-list">
-            <li>
-              <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
-              <span><b>تاريخ الانتظام في السداد</b><small>رصد أيام التأخير وسجلات التعثر للقروض.</small></span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
-              <span><b>نسبة استغلال الحدود الائتمانية</b><small>تحليل نسبة استخدام البطاقات والتسهيلات الائتمانية.</small></span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-8 8-1.41.41z"/></svg>
-              <span><b>خطة الرفع من القوائم السلبية</b><small>الخطوات الرسمية والمنهجية لتعديل درجتك الائتمانية.</small></span>
-            </li>
-          </ul>
-          <a href="credit_assessment_calculato.html" target="_blank" rel="noopener" class="btn btn-light">
-            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm2-4h12v2H6V2zm16 10H6V8H4v6h18v-2zm-10 6H6v-2h6v2zm12-4h-4v6l4-6z"/></svg>
-            <span>افتح أداة فحص الآيسكور الذكية</span>
-          </a>
-        </div>
-        <div class="iscore-tool">
-          <h3>أداة فحص الآيسكور الذكية</h3>
-          <p>بعد تحليل تقريرك، نحدد موقفك الائتماني الحالي ونرسم لك خارطة طريق لتحسين درجتك مع البنوك وشركات التمويل.</p>
-          <div class="t-label">مؤشر الجدارة الائتمانية</div>
-          <div class="bw-track"><div class="bw-fill"></div></div>
-          <ul class="checks">
-            <li><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-8 8z"/></svg><span>تحليل تاريخ الانتظام في السداد</span></li>
-            <li><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-8 8z"/></svg><span>تحديد إجراءات رفع التعثر</span></li>
-            <li><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-8 8z"/></svg><span>خطة تحسين مستقبل الائتمان</span></li>
-          </ul>
-          <a href="https://wa.me/201112825856?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D8%A2%D9%8A%D8%B3%D9%83%D9%88%D8%B1%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%20%D8%A8%D9%8A" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            <span>أرسل تقرير الآيسكور للتحليل</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CALCULATOR ===== -->
-  <section class="section alt" id="calculator">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-eyebrow">حاسبة تقديرية</div>
-        <h2>حاسبة تسوية المديونيات التقديرية</h2>
-        <p>احسب حجم الوفر وتخفيض المديونية المتوقع. أدخل تفاصيل مديونيتك البنكية لتقدير نسبة الخصم وإعادة الجدولة المتاحة.</p>
-      </div>
-
-      <div class="calc-wrap">
-        <div class="calc-head">
-          <h3>احسب الوفر المتوقع من التسوية</h3>
-          <p>تقدير استرشادي مبني على متوسطات السوق — النتيجة النهائية بعد دراسة ملفك.</p>
-        </div>
-        <div class="calc-body">
-          <div class="calc-tabs">
-            <button class="calc-tab active" data-type="فرد" onclick="setType('فرد')" type="button">أفراد</button>
-            <button class="calc-tab" data-type="شركة" onclick="setType('شركة')" type="button">شركات</button>
-          </div>
-          <div class="calc-grid">
-            <div class="field">
-              <label>إجمالي المديونية <small>(الأصل + الفوائد + غرامات التأخير)</small></label>
-              <div class="prefix">
-                <span>ج.م</span>
-                <input type="number" id="debt" placeholder="500000" min="1000">
+        <div class="tools-grid">
+          <div class="panel">
+            <h3 class="heading-5" data-en="Illustrative settlement calculator">حاسبة التسوية الاسترشادية</h3>
+            <p class="muted" id="calculator-note" data-en="This calculator illustrates a scenario based on your inputs. Any settlement terms depend on a case review and the lender’s approval.">تعرض سيناريو حسابيًا تقريبيًا وفق المدخلات. شروط أي تسوية تتحدد بعد دراسة الملف وموافقة جهة التمويل.</p>
+            <form id="settlement-calculator" aria-describedby="calculator-note" hidden>
+              <div class="field-grid">
+                <label><span data-en="Customer type">نوع العميل</span>
+                  <select name="customer"><option value="individual" data-en="Individual">فرد</option><option value="company" data-en="Business">شركة</option></select>
+                </label>
+                <label><span data-en="Current debt (EGP)">المديونية الحالية بالجنيه</span>
+                  <input name="debt" type="number" min="1000" step="any" inputmode="decimal" placeholder="500000" required>
+                </label>
+                <label><span data-en="Estimated annual interest (%)">الفائدة السنوية التقريبية %</span>
+                  <input name="rate" type="number" min="0" step="any" inputmode="decimal" placeholder="22">
+                </label>
+                <label><span data-en="Stage of arrears">مرحلة التعثر</span>
+                  <select name="status">
+                    <option value="1.6" data-en="Up to 3 months overdue">تأخر حتى ٣ أشهر</option>
+                    <option value="1.45" data-en="3 to 6 months overdue">تأخر من ٣ إلى ٦ أشهر</option>
+                    <option value="1.3" selected data-en="More than 6 months overdue">تأخر أكثر من ٦ أشهر</option>
+                    <option value="1.2" data-en="Court claim or judgment">مطالبة قضائية أو صدور أحكام</option>
+                    <option value="1.1" disabled data-en="Enforcement case filed">قضية تنفيذ مقيدة</option>
+                  </select>
+                </label>
+                <label><span data-en="Amount available for repayment (EGP)">المبلغ المتاح للسداد بالجنيه</span>
+                  <input name="available" type="number" min="0" step="any" inputmode="decimal" placeholder="200000">
+                </label>
               </div>
-            </div>
-            <div class="field">
-              <label>سعر الفائدة السنوي التقريبي <small>%</small></label>
-              <input type="number" id="rate" placeholder="22" min="0" step="0.5">
-            </div>
-            <div class="field">
-              <label>معامل تعثر الديون</label>
-              <select id="status">
-                <option value="1.6">متأخر حتى 3 أشهر</option>
-                <option value="1.45">متأخر من 3 إلى 6 أشهر</option>
-                <option value="1.3" selected>متأخر أكثر من 6 أشهر</option>
-                <option value="1.2">مطالبة قضائية / توقيع أحكام</option>
-                <option value="1.1">قضية تنفيذ مقيدة</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>الرصيد المتاح للسداد <small>(مبلغ واحد أو على دفعات)</small></label>
-              <div class="prefix">
-                <span>ج.م</span>
-                <input type="number" id="available" placeholder="200000" min="0">
+              <div class="actions">
+                <button type="submit" class="button" data-en="Calculate estimate">احسب التقدير</button>
+                <button type="reset" class="button button-outline" data-en="Reset">إعادة تعيين</button>
               </div>
+            </form>
+            <noscript><p data-en="Enable JavaScript to use the calculator.">فعّل جافاسكريبت في المتصفح لاستخدام الحاسبة.</p></noscript>
+            <div class="result" id="calc-result" role="status" hidden>
+              <dl>
+                <div><dt data-en="Debt including assumed interest">المديونية بعد الفائدة المفترضة</dt><dd id="res-total"></dd></div>
+                <div><dt data-en="Illustrative settlement">التسوية المفترضة</dt><dd id="res-settle"></dd></div>
+                <div><dt data-en="Illustrative monthly payment">دفعة شهرية افتراضية</dt><dd id="res-monthly"></dd></div>
+                <div><dt data-en="Difference in this scenario">الفرق في هذا السيناريو</dt><dd id="res-savings"></dd></div>
+              </dl>
             </div>
           </div>
-          <div class="calc-actions">
-            <button class="btn btn-navy" onclick="calculate()" type="button">
-              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7 7h2v2H7V7zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm4 4h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>
-              <span>احسب الآن</span>
-            </button>
-            <button class="btn btn-light" onclick="resetCalc()" type="button">إعادة تعيين</button>
-          </div>
-          <div class="calc-result" id="calc-result">
-            <div class="res-row"><span class="k">إجمالي المديونية الحالية (بعد إضافة الفوائد)</span><span class="v" id="res-total"></span></div>
-            <div class="res-row"><span class="k">التسوية القريبة المتوقعة (سداد عاجل)</span><span class="v highlight" id="res-settle"></span></div>
-            <div class="res-row"><span class="k">إعادة الجدولة المقترحة (شهرياً)</span><span class="v" id="res-monthly"></span></div>
-            <div class="res-row"><span class="k">التوفير الإجمالي المتوقع</span><span class="v highlight" id="res-savings"></span></div>
-            <div class="res-note">* هذا تقدير استرشادي ولا يُعد التزاماً تعاقدياً. النتائج النهائية بعد دراسة ملفك من خبرائنا.</div>
-            <div class="cta">
-              <a href="https://wa.me/201112825856?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D9%85%D8%A7%D9%84%D9%8A%D8%A9%20%D8%A7%D9%83%D8%AA%D9%85%D8%A7%D9%84%D8%A9%20%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D8%A9%20%D9%85%D8%AF%D9%8A%D9%88%D9%86%D9%8A%D8%A7%D8%AA%D9%8A" target="_blank" rel="noopener" class="btn btn-whatsapp">
-                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                <span>احصل على دراسة مجانية كاملة</span>
-              </a>
-            </div>
-          </div>
+          <article class="panel" id="iscore">
+            <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#icon-file"></use></svg></span>
+            <h3 class="heading-5" data-en="Understand your I-Score report">فهم تقرير الآيسكور</h3>
+            <p class="muted" data-en="Use our credit assessment tool to explore the factors that affect your score.">استخدم أداة التقييم الائتماني الموجودة بالموقع لاستكشاف المؤشرات التي تؤثر على تقييمك.</p>
+            <a class="button button-outline" href="credit_assessment_calculato.html" data-en="Open the credit assessment tool">افتح أداة التقييم الائتماني</a>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== CONTACT ===== -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-eyebrow">لنتواصل</div>
-        <h2>تواصل مباشر وسري</h2>
-        <p>فريقنا المتخصص جاهز للرد على تساؤلاتك ودراسة موقفك البنكي والقانوني بأقصى سرية. نعمل على مساندة الأفراد والشركات في تخطي الأزمات البنكية.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h3>معلومات التواصل</h3>
-          <p>نساند الأفراد والشركات في تخطي الأزمات البنكية وتسوية المديونيات المتعثرة.</p>
-          <div class="info-item">
-            <div class="i-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
-            <div>
-              <h4>رقم الهاتف</h4>
-              <a dir="ltr" href="tel:+201112825856">01112825856</a>
-            </div>
-          </div>
-          <div class="info-item">
-            <div class="i-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
-            <div>
-              <h4>البريد الإلكتروني</h4>
-              <a dir="ltr" href="mailto:taswya.co@outlook.com">taswya.co@outlook.com</a>
-            </div>
-          </div>
-          <div class="info-item">
-            <div class="i-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
-            <div>
-              <h4>العنوان</h4>
-              <span class="va">17 شارع مجلس الشعب – ميدان لاظوغلى<br>وسط البلد – القاهرة</span>
-            </div>
-          </div>
-          <div class="info-item">
-            <div class="i-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg></div>
-            <div>
-              <h4>مواعيد العمل</h4>
-              <span class="va">السبت – الخميس: 10 صباحاً – 6 مساءً</span>
-            </div>
-          </div>
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="section-head">
+          <p class="eyebrow" data-en="FAQs">أسئلة شائعة</p>
+          <h2 class="heading-2" id="faq-title" data-en="Before you get started">قبل ما تبدأ</h2>
         </div>
+        <div class="faq-items">
+          <details><summary data-en="Do you work with individuals or businesses?">هل الخدمة للأفراد أم للشركات؟</summary><p data-en="We work with individuals and businesses that are behind on payments to banks or finance companies.">ندرس مديونيات الأفراد والشركات المتعثرة لدى البنوك وشركات التمويل.</p></details>
+          <details><summary data-en="What documents should I prepare?">ما المستندات التي أحتاجها للمراجعة؟</summary><p data-en="Start with your latest statement, your finance agreement if available, and any recent claims or messages from the lender.">يفيد تجهيز أحدث كشف حساب، وعقد التمويل إن توفر، وأي مطالبة أو مراسلات حديثة من جهة التمويل.</p></details>
+          <details><summary data-en="What does a bank statement review cover?">ماذا يشمل تحليل كشف الحساب؟</summary><p data-en="We review the principal, interest, fees and payments and compare them with the amount claimed by the lender.">نراجع أصل المديونية والفوائد والرسوم والمدفوعات، ونقارنها بما تطالب به جهة التمويل.</p></details>
+          <details><summary data-en="How do you determine the settlement amount or payments?">كيف نحدد مبلغ التسوية أو قيمة الدفعات؟</summary><p data-en="We review the debt and what you can repay, then put forward terms for discussion. Both sides must agree to the final terms.">ندرس المديونية وقدرة العميل على السداد ونقترح شروطًا للنقاش. يعتمد الاتفاق النهائي على موافقة الطرفين.</p></details>
+          <details><summary data-en="Can you review a case that has reached the Economic Court?">هل يمكن مراجعة الملف إذا وصل للمحكمة الاقتصادية؟</summary><p data-en="We review the banking records and discuss what support and attendance the case requires.">نراجع الجانب المصرفي والمستندات المرتبطة بالنزاع، ونحدّد معك الدعم المطلوب والحضور حسب وضع القضية.</p></details>
+          <details><summary data-en="Should I send bank statements in my first message?">هل أحتاج لإرسال كشوف الحساب في أول رسالة؟</summary><p data-en="Start by telling us the type of lender and how far behind you are. We can arrange how to share documents after the first conversation.">يكفي ذكر نوع جهة التمويل ومرحلة التعثر. يمكن ترتيب طريقة مشاركة المستندات بعد التواصل الأول.</p></details>
+        </div>
+      </div>
+    </section>
 
-        <div class="contact-form">
-          <h3>طلب استشارة عاجلة</h3>
-          <p>سيتم التحويل مباشرة إلى الواتساب مع خبير التسويات المصرفية بعد إرسال الطلب.</p>
-          <form onsubmit="submitForm(event)">
-            <div class="form-grid">
-              <div class="f-field"><input type="text" id="c-name" placeholder="الاسم الكامل *" required></div>
-              <div class="f-field"><input type="tel" id="c-phone" placeholder="رقم الهاتف *" required></div>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-head">
+            <p class="eyebrow" data-en="Get in touch">تواصل معنا</p>
+            <h2 class="heading-2" id="contact-title" data-en="Let’s review your situation">ابدأ بمراجعة موقفك</h2>
+            <p class="muted" data-en="Tell us who your lender is and how far behind you are so we can discuss the next step.">احكِ لنا باختصار عن جهة التمويل ومرحلة التعثر عشان نحدد معك الخطوة الأولى.</p>
+          </div>
+          <dl class="contact-list">
+            <div><dt data-en="Phone">الهاتف</dt><dd><a dir="ltr" href="tel:+201112825856">01112825856</a></dd></div>
+            <div><dt data-en="Email">البريد</dt><dd><a dir="ltr" href="mailto:taswya.co@outlook.com">taswya.co@outlook.com</a></dd></div>
+            <div><dt data-en="Address">العنوان</dt><dd data-en="17 Magles El Shaab Street, Lazoghly Square, Downtown Cairo">١٧ شارع مجلس الشعب، ميدان لاظوغلي، وسط البلد، القاهرة</dd></div>
+            <div><dt data-en="Office hours">مواعيد العمل</dt><dd data-en="Saturday to Thursday, 10 am to 6 pm">من السبت إلى الخميس، من ١٠ صباحًا إلى ٦ مساءً</dd></div>
+          </dl>
+          <a class="button button-outline" href="https://wa.me/201112825856" target="_blank" rel="noopener noreferrer" data-en="Open WhatsApp">افتح واتساب مباشرة</a>
+        </div>
+        <div class="panel">
+          <h3 class="heading-5" data-en="Request a consultation">اطلب استشارة</h3>
+          <p class="muted" id="contact-note" data-en="The form drafts a message for you to review and send in WhatsApp.">يفتح النموذج رسالة يمكنك مراجعتها وإرسالها عبر واتساب.</p>
+          <form id="consultation-form" aria-describedby="contact-note contact-privacy" hidden>
+            <div class="field-grid">
+              <label><span data-en="Name">الاسم</span><input name="customerName" autocomplete="name" maxlength="100" required></label>
+              <label><span data-en="Phone number">رقم الهاتف</span><input name="phone" type="tel" autocomplete="tel" maxlength="32" required></label>
             </div>
-            <div class="f-field">
-              <select id="c-service" required>
-                <option value="" selected disabled>نوع الخدمة المطلوبة</option>
-                <option>تسوية وإعادة جدولة مديونية</option>
-                <option>تعديل وتحسين الآيسكور (I-Score)</option>
-                <option>حماية حقوق / قضية بنكية</option>
-                <option>نزاع مع بنك أو شركة تمويل</option>
-                <option>قضية إفلاس أو تبديد</option>
-                <option>مبادرات البنك المركزي</option>
+            <label><span data-en="Type of consultation">نوع الاستشارة</span>
+              <select name="service" required>
+                <option value="" selected disabled data-en="Choose a service">اختر الخدمة</option>
+                <option data-en="Debt settlement or rescheduling">تسوية أو إعادة جدولة مديونية</option>
+                <option data-en="Bank statement review">تحليل كشوف الحساب</option>
+                <option data-en="Economic Court case">ملف لدى المحكمة الاقتصادية</option>
+                <option data-en="I-Score report review">قراءة تقرير الآيسكور</option>
               </select>
-            </div>
-            <div class="f-field"><textarea id="c-msg" placeholder="باختصار.. ما هي مشكلتك البنكية أو القانونية؟"></textarea></div>
-            <button type="submit" class="btn btn-navy" style="width:100%;">
-              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              <span>إرسال عبر الواتساب</span>
-            </button>
-            <div class="privacy-note">
-              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5L12 1zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-              <span>بياناتك سرية تماماً ولن يتم مشاركتها مع أي جهة خارجية. جميع الاستشارات تخضع للسرية المهنية.</span>
-            </div>
+            </label>
+            <label><span data-en="Brief description (optional)">نبذة مختصرة عن الحالة (اختياري)</span><textarea name="message" maxlength="500"></textarea></label>
+            <p class="note" id="contact-privacy" data-en="Keep your first message brief and leave out account numbers and copies of documents.">في أول رسالة، اكتفِ بملخص عام وتجنّب مشاركة أرقام الحسابات أو صور المستندات.</p>
+            <button class="button" type="submit"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg><span data-en="Continue to WhatsApp">متابعة على واتساب</span></button>
           </form>
+          <noscript><p data-en="You can start a conversation using the direct WhatsApp link.">يمكنك بدء المحادثة من رابط واتساب المباشر.</p></noscript>
         </div>
       </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <small data-en="Taswya · Debt settlement office">تسوية | مكتب تسوية مديونيات العملاء</small>
+      <p><a href="privacy.html" data-en="Privacy and terms of use">الخصوصية وشروط الاستخدام</a><a href="#top" data-en="Back to top">العودة للأعلى</a></p>
     </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <h3>مكتب تسوية مديونيات العملاء</h3>
-          <p>متخصصون في تسوية المديونيات المتعثرة لدى البنوك وشركات التمويل، تعديل وتحسين الآيسكور، وإدارة النزاعات البنكية أمام المحاكم الاقتصادية وفقاً لقانون البنك المركزي المصري.</p>
-        </div>
-        <div class="footer-col">
-          <h4>روابط سريعة</h4>
-          <ul>
-            <li><a href="#home">الرئيسية</a></li>
-            <li><a href="#services">خدماتنا</a></li>
-            <li><a href="#about">من نحن</a></li>
-            <li><a href="#iscore">فحص الآيسكور</a></li>
-            <li><a href="#calculator">حاسبة التسوية</a></li>
-            <li><a href="#contact">اتصل بنا</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>خدماتنا</h4>
-          <ul>
-            <li><a href="#services">تسوية المديونيات</a></li>
-            <li><a href="#services">تحسين الآيسكور</a></li>
-            <li><a href="#services">حماية حقوق العملاء</a></li>
-            <li><a href="#services">قضايا الإفلاس والتبديد</a></li>
-            <li><a href="#services">مبادرات البنك المركزي</a></li>
-            <li><a href="#services">المحاكم الاقتصادية</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>تواصل معنا</h4>
-          <ul class="footer-contact">
-            <li><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><a dir="ltr" href="tel:+201112825856">01112825856</a></li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><a dir="ltr" href="mailto:taswya.co@outlook.com">taswya.co@outlook.com</a></li>
-            <li><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>17 شارع مجلس الشعب – ميدان لاظوغلى – وسط البلد – القاهرة</span></li>
-            <li><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
-
-  <button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">
-    <svg viewBox="0 0 24 24"><path d="M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
-  </button>
-
-<script>
-  /* ======== THEME TOGGLE ======== */
-  function toggleTheme() {
-    const isDark = document.body.classList.toggle('dark-mode');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    updateThemeIcon(isDark);
-  }
-
-  function updateThemeIcon(isDark) {
-    const icon = document.getElementById('theme-icon');
-    if (isDark) {
-      // أيقونة شمس للرجوع للوضع الفاتح
-      icon.innerHTML = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41.39.39 1.03.39 1.41 0l1.06-1.06z"/>';
-    } else {
-      // أيقونة قمر للوضع الداكن
-      icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-    }
-  }
-
-  function initTheme() {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      document.body.classList.add('dark-mode');
-      updateThemeIcon(true);
-    } else {
-      updateThemeIcon(false);
-    }
-  }
-
-  /* ======== BRAND SCRAMBLE (decode effect) ======== */
-  var scrambleFrame = null;
-  function scrambleText(el, finalText) {
-    if (scrambleFrame) cancelAnimationFrame(scrambleFrame);
-    el.setAttribute('aria-label', finalText);
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.textContent = finalText;
-      return;
-    }
-    var chars = finalText.split('');
-    var pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+_-=<>/?';
-    var span = document.createElement('span');
-    span.setAttribute('aria-hidden', 'true');
-    el.textContent = '';
-    el.appendChild(span);
-    var baseHold = 180;
-    var stagger = 52;
-    var lockTime = chars.map(function (_, i) { return baseHold + i * stagger; });
-    var start = performance.now();
-    function rand() { return pool.charAt(Math.floor(Math.random() * pool.length)); }
-    function frame(now) {
-      var elapsed = now - start;
-      var out = '';
-      for (var i = 0; i < chars.length; i++) {
-        out += elapsed >= lockTime[i] ? chars[i] : rand();
-      }
-      span.textContent = out;
-      if (elapsed < lockTime[chars.length - 1] + 140) {
-        scrambleFrame = requestAnimationFrame(frame);
-      } else {
-        span.textContent = finalText;
-      }
-    }
-    scrambleFrame = requestAnimationFrame(frame);
-  }
-
-  function applyScramble() {
-    var el = document.getElementById('brandTitle');
-    if (!el) return;
-    scrambleText(el, 'مكتب تسوية مديونيات العملاء');
-  }
-
-  /* ======== SPOTLIGHT ======== */
-  function initSpotlight() {
-    if (!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
-    document.querySelectorAll('.hero, .service-card').forEach(function (el) {
-      el.addEventListener('mousemove', function (e) {
-        var r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-  }
-
-  /* ======== NAV ======== */
-  function toggleMenu() {
-    document.getElementById('main-nav').classList.toggle('open');
-  }
-  document.querySelectorAll('#main-nav a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      document.getElementById('main-nav').classList.remove('open');
-    });
-  });
-
-  function setActive() {
-    var pos = window.scrollY + 140;
-    document.querySelectorAll('section[id]').forEach(function (sec) {
-      var top = sec.offsetTop;
-      var height = sec.offsetHeight;
-      var a = document.querySelector('#main-nav a[href="#' + sec.id + '"]');
-      if (a && pos >= top && pos < top + height) {
-        document.querySelectorAll('#main-nav a').forEach(function (x) { x.classList.remove('active'); });
-        a.classList.add('active');
-      }
-    });
-  }
-  window.addEventListener('scroll', function () {
-    setActive();
-    document.querySelector('.scroll-top').classList.toggle('show', window.scrollY > 500);
-    document.querySelectorAll('.reveal').forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight - 60) el.classList.add('visible');
-    });
-  });
-
-  function initReveal() {
-    document.querySelectorAll('.reveal').forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight - 60) el.classList.add('visible');
-    });
-  }
-
-  /* ======== CALCULATOR ======== */
-  var currentType = 'فرد';
-
-  function setType(tp) {
-    currentType = tp;
-    document.querySelectorAll('.calc-tab').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-type') === tp);
-    });
-    var legalOption = document.querySelector('#status option[value="1.1"]');
-    if (currentType === 'فرد') {
-      legalOption.disabled = true;
-      if (document.getElementById('status').value === '1.1') document.getElementById('status').value = '1.3';
-    } else {
-      legalOption.disabled = false;
-    }
-  }
-
-  function fmt(n) {
-    return new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 }).format(Math.round(n));
-  }
-
-  function calculate() {
-    var debt = parseFloat(document.getElementById('debt').value) || 0;
-    var rate = parseFloat(document.getElementById('rate').value) || 0;
-    var statusQ = parseFloat(document.getElementById('status').value) || 1.3;
-    var available = parseFloat(document.getElementById('available').value) || 0;
-
-    if (debt <= 0) {
-      alert('من فضلك أدخل قيمة إجمالي المديونية.');
-      document.getElementById('debt').focus();
-      return;
-    }
-
-    var total = debt * (1 + rate / 100);
-    var settlePct = currentType === 'شركة' ? 0.42 : 0.5;
-    var settle = total * settlePct;
-    if (available > 0 && available < settle) settle = Math.max(total * 0.55, available * 1.25);
-    if (available >= settle) settle = available * 0.85;
-    settle = Math.min(settle, total * statusQ * 0.9);
-
-    var monthly = total * 0.035;
-    var savings = total - settle;
-
-    document.getElementById('res-total').textContent = fmt(total) + ' ج.م';
-    document.getElementById('res-settle').textContent = fmt(settle) + ' ج.م';
-    document.getElementById('res-monthly').textContent = fmt(monthly) + ' ج.م / شهرياً تقريباً';
-    document.getElementById('res-savings').textContent = fmt(savings) + ' ج.م';
-    document.getElementById('calc-result').classList.add('show');
-    document.getElementById('calc-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  function resetCalc() {
-    document.getElementById('debt').value = '';
-    document.getElementById('rate').value = '';
-    document.getElementById('available').value = '';
-    document.getElementById('status').value = '1.3';
-    document.getElementById('calc-result').classList.remove('show');
-  }
-
-  /* ======== FORM -> WHATSAPP ======== */
-  function submitForm(e) {
-    e.preventDefault();
-    var name = document.getElementById('c-name').value.trim();
-    var phone = document.getElementById('c-phone').value.trim();
-    var service = document.getElementById('c-service').value;
-    var msg = document.getElementById('c-msg').value.trim();
-    var n = decodeURIComponent(encodeURIComponent(name));
-    
-    var text = 'طلب استشارة جديدة:' + '%0A' +
-      'الاسم: ' + encodeURIComponent(n) + '%0A' +
-      'الهاتف: ' + encodeURIComponent(phone) + '%0A' +
-      'الخدمة: ' + encodeURIComponent(service) + '%0A' +
-      (msg ? 'التفاصيل: ' + encodeURIComponent(msg) + '%0A' : '') +
-      '(تم الإرسال من الموقع)';
-      
-    window.open('https://wa.me/201112825856?text=' + text, '_blank');
-    return false;
-  }
-
-  /* ======== INIT ======== */
-  initTheme();
-  initReveal();
-  initSpotlight();
-  applyScramble();
-</script>
-
+  </footer>
 </body>
 </html>

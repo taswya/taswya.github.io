@@ -1,0 +1,48 @@
+:root {
+  --white: #fff;
+  --teal: #1f5f99;
+  --mint: #edf5fb;
+}
+
+.iscore-utilities { margin-block: 0 12px; }
+.iscore-utilities a { color: var(--teal); }
+.ownership-banner .office-title { color: var(--dark); }
+.report-language-note { display: none; }
+[lang='en'] .report-language-note { display: block; margin-block-start: 8px; }
+#detailsBody .bank-name, #detailsBody .facility-name { unicode-bidi: plaintext; }
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #181818;
+  --white: #1f1f1f;
+  --teal: #afdbff;
+  --dark: #dceeff;
+  --mint: #272727;
+  --line: #495761;
+}
+
+[data-theme='dark'] body { color: #e7edf1; }
+[data-theme='dark'] .hero { background: #272727; border: 1px solid var(--line); }
+[data-theme='dark'] :is(.ownership-banner, .customer, .secondary, #detailsTable) {
+  background: var(--white);
+  border-color: var(--line);
+}
+[data-theme='dark'] :is(.customer input, .secondary, .copyright, #iscore-wrap .loader) { color: var(--dark); }
+[data-theme='dark'] .danger { background: #272727; color: #ffb4b4; border-color: #a45252; }
+[data-theme='dark'] .whatsapp-btn { background: #14634d; }
+[data-theme='dark'] .whatsapp-btn:hover { background: #105540; }
+[data-theme='dark'] #iscore-wrap tr:nth-child(even) { background: #272727; }
+[data-theme='dark'] #iscore-wrap :is(th, td) { border-color: var(--line); }
+[data-theme='dark'] #iscore-wrap :is(.facility-name, .bank-name, #result-box > div:first-child) { color: var(--dark) !important; }
+[data-theme='dark'] #iscore-wrap td :is(.bkt-warning, .bkt-warning-yellow) { color: #ffb2a7; }
+[data-theme='dark'] #iscore-wrap td :is(.bkt-safe, .normal) { color: #a8dcb7; }
+[data-theme='dark'] #iscore-wrap td span[style*="#718096"] { color: #c3cbd5 !important; }
+[data-theme='dark'] #iscore-wrap .payment-warning-row { background: #572c31 !important; }
+[data-theme='dark'] #iscore-wrap .bad-debt-row,
+[data-theme='dark'] #iscore-wrap .bad-debt-row td { background: #5d2d32 !important; color: #ffe1e1 !important; border-color: #8d6064 !important; }
+[data-theme='dark'] #iscore-wrap .payment-excepted-row,
+[data-theme='dark'] #iscore-wrap .payment-excepted-row td { background: #4e3a22 !important; color: #ffe3ab !important; border-color: #816247 !important; }
+[data-theme='dark'] #warnings-summary > div { background: #272727 !important; color: #f7e3d8; }
+[data-theme='dark'] #warnings-summary :is(h3, strong) { color: inherit !important; }
+[data-theme='dark'] #warnings-summary div[style*="border-right"] { background: #272727 !important; color: #f7e3d8 !important; }
+[data-theme='dark'] #warnings-summary div[style*="font-size: 14px"] { color: #f7e3d8 !important; }

@@ -1,0 +1,40 @@
+.site-preferences {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-preferences[hidden] { display: none; }
+
+.site-preferences .preference-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--teal);
+  font: 700 .875rem/1.25 Cairo, Tahoma, sans-serif;
+  cursor: pointer;
+}
+
+.preference-button:hover { background: var(--mint); }
+.preference-button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.preference-button:active { transform: translateY(2px); }
+.preference-button .sun-icon,
+[data-theme='dark'] .preference-button .moon-icon { display: none; }
+[data-theme='dark'] .preference-button .sun-icon { display: block; }
+
+.page-utilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block: 16px 0;
+}
